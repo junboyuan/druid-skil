@@ -1,0 +1,40 @@
+{
+  "skill_name": "druid-skill",
+  "evals": [
+    {
+      "id": 1,
+      "name": "create-druid-config",
+      "prompt": "我正在开发一个 Spring Boot 3.2 项目，使用 MySQL 数据库，需要配置 Druid 连接池。请帮我创建完整的 Druid 配置，包括依赖、YAML 配置和监控页面配置。数据库信息：localhost:3306/myapp_db，用户名 appuser，密码 apppass123。",
+      "expected_output": "完整的 Druid 配置，包括 Maven/Gradle 依赖、application.yml 配置、以及必要的说明。配置应该使用 druid-spring-boot-3-starter。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "multi-datasource-config",
+      "prompt": "我的项目需要连接两个 MySQL 数据库：主数据库用于读写，从数据库用于报表查询。请帮我配置 Druid 多数据源，主数据源需要启用 StatFilter 和 WallFilter。",
+      "expected_output": "包含两个数据源的配置，包括 Java 配置类和 YAML 配置。主数据源配置了 Filter，从数据源为基本配置。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "wall-filter-security",
+      "prompt": "为了防止 SQL 注入，我需要配置 Druid 的 WallFilter。要求：1）禁止没有 WHERE 的 DELETE 和 UPDATE 语句；2）禁止多语句执行；3）只允许 SELECT、INSERT、UPDATE、DELETE 操作。",
+      "expected_output": "WallConfig 和 WallFilter 的配置代码，包含所有指定的安全规则。",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "api-reference-usage",
+      "prompt": "我需要在代码中获取 Druid 数据源的当前连接池状态信息，包括活跃连接数、空闲连接数、等待线程数等统计信息，用于自定义监控接口。",
+      "expected_output": "展示如何使用 DruidDataSource API 获取连接池状态信息的代码示例。",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "slow-sql-monitoring",
+      "prompt": "我们系统最近出现了一些性能问题，想通过 Druid 的监控功能定位慢 SQL。请帮我配置慢 SQL 监控，阈值设为 2 秒，并说明如何查看监控数据。",
+      "expected_output": "配置 StatFilter 用于慢 SQL 监控的 YAML 和/或 Java 配置，以及如何通过监控页面或 API 查看慢 SQL 的说明。",
+      "files": []
+    }
+  ]
+}
